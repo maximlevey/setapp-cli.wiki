@@ -1,17 +1,12 @@
 # Installation
 
-## Requirements
-
-- macOS 12 or later
-- [Setapp](https://setapp.com) installed and running
-
 ## Release binary (recommended)
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/maximlevey/setapp-cli/main/install.sh | bash
 ```
 
-This downloads the latest release binary and installs it to `/usr/local/bin`.
+This downloads the latest release binary and installs it to `~/.local/bin/setapp-cli`.
 
 To install to a different location:
 
@@ -28,10 +23,10 @@ git clone https://github.com/maximlevey/setapp-cli.git && cd setapp-cli
 make install
 ```
 
-`make install` builds a universal binary and installs it to `/usr/local/bin`. Use `sudo make install` if you don't have write access to that directory.
+`make install` builds a universal binary and installs it to `~/.local/bin/setapp-cli`.
 
 ## Uninstall
 
 ```sh
-rm -f /usr/local/bin/setapp-cli
+make uninstall
 ```
