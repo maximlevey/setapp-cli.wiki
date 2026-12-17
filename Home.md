@@ -2,19 +2,19 @@
 
 Install and manage [Setapp](https://setapp.com) apps from the command line.
 
-`setapp-cli` connects directly to Setapp's internal XPC service to install and uninstall apps programmatically. Save your app list to a bundle file, check it into your dotfiles, and restore it on a new Mac -- like Homebrew, but for Setapp.
+`setapp-cli` talks to Setapp's own background service to install and uninstall apps, so you can script them. Save your apps to an AppList, keep it in your dotfiles, and restore them on a new Mac, like a Homebrew Brewfile.
 
 ## Quick start
 
 ```sh
 # Install setapp-cli
-curl -fsSL https://raw.githubusercontent.com/maximlevey/setapp-cli/main/install.sh | bash
+brew install maximlevey/tap/setapp-cli
 
 # Install a Setapp app
 setapp-cli install Proxyman
 
-# Save your installed apps
-setapp-cli dump
+# Save your installed apps to ~/.setapp/AppList
+setapp-cli bundle dump
 
 # Restore them on a new Mac
 setapp-cli bundle install
@@ -22,9 +22,10 @@ setapp-cli bundle install
 
 ## Pages
 
-- **[Installation](Installation)** -- Release binary, building from source
-- **[Usage](Usage)** -- Commands and examples
-- **[Bundle files](Bundle-files)** -- Saving and restoring app lists
-- **[How it works](How-it-works)** -- Architecture and internals
-- **[Troubleshooting](Troubleshooting)** -- Common issues and fixes
-- **[Building](Building)** -- Development and contributing
+- **[Installation](Installation)**: Homebrew, the releases page, building from source, uninstalling
+- **[Usage](Usage)**: commands, options and output
+- **[AppLists](AppLists)**: saving and restoring your apps
+- **[How it works](How-it-works)**: architecture and internals
+- **[Setapp 3.53.0 and later](Setapp-3.53.0-and-later)**: how `setapp-cli` works with newer Setapp versions
+- **[Troubleshooting](Troubleshooting)**: common issues and fixes
+- **[Building](Building)**: building, testing and contributing

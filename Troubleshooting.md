@@ -12,15 +12,19 @@ launchctl list | grep setapp
 
 ## App not found in Setapp catalogue
 
-The app name must match exactly as it appears in Setapp. Names are case-sensitive and may include version numbers (e.g. `Bartender 5`, not `bartender`).
+The app name must match its name in Setapp, though case doesn't matter. Names may include version numbers (e.g. `Bartender 5`, not `Bartender`).
 
-**Fix:** Run `setapp-cli list` to see the exact names of installed apps, or check the Setapp app catalogue for the correct name.
+**Fix:** Run `setapp-cli search <text>` to find the exact name.
 
-## XPC request timed out
+## Setapp did not respond
 
-Install requests have a 180-second timeout. This can happen if Setapp is busy or the network is slow (Setapp may need to download the app).
+This can happen if Setapp is busy or the network is slow (Setapp may need to download the app).
 
 **Fix:** Try the command again. If it persists, restart Setapp.
+
+## Setapp refused the connection
+
+Setapp 3.53.0 and later only accept requests from Setapp's own apps. `setapp-cli` works around this with the agent from Setapp 3.52.3; see [Setapp 3.53.0 and later](Setapp-3.53.0-and-later). If that fails too, run `setapp-cli diag` and include its output in an [issue](https://github.com/maximlevey/setapp-cli/issues).
 
 ## Build fails
 

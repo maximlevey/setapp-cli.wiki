@@ -12,6 +12,8 @@ The binary loads `SetappInterface.framework` from Setapp's LaunchAgent bundle at
 
 Install and uninstall requests are sent as `AFXInstallVendorAppRequest` and `AFXUninstallVendorAppRequest` objects. The app to operate on is identified by its numeric app ID (from the SQLite database), wrapped in an `AFXFetchAppByIDRequest` to retrieve the full app descriptor before passing it to the install/uninstall request.
 
+On Setapp 3.53.0 and later, the service only accepts requests from Setapp's own apps, so `setapp-cli` runs the agent from Setapp 3.52.3 for the length of a command. See [Setapp 3.53.0 and later](Setapp-3.53.0-and-later).
+
 ## No private APIs or accessibility
 
 `setapp-cli` does not use any macOS private APIs, does not require Accessibility permissions, and does not perform UI automation. It communicates with Setapp's own service layer using the same mechanism that Setapp's LaunchAgent uses.
